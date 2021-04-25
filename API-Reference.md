@@ -76,27 +76,6 @@ Errors
 
 ***
 
-```
-{
-    "message": "Successfully signed up the user!",
-    "token": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MDg1YWFiMzI1M2Q2MjQ3NGJjNTlhMDEiLCJpYXQiOjE2MTkzNzI3MjMxMDIsImV4cCI6MTYxOTM3MjgwOTUwMn0.mL7HH9Wt1UEVV4MTzdj7R5-DwSAgZz2zPxdB3SSwieJPc-bEBqkscdRGlOl-vOCiDlRTRYE2HHOICPfLQ038xu_bJpsrnR2mceaHAOvHYfOXexKHcmEkQ9vSJgCRkBpUOp8PVoQokqAtcmRGHFoiIsHXCMOMBsNt0fMPs3j_XHTJsu00omta1pEfKEPkIdqAeYh0yy5XVuvwQ_n4KJF48MPhPW8niN4XN9TKHKG3CBtdX-GQ7wivaCZbrfNznnFOK4hRR8g9B-xgGEA1i4MhLdFz8-wNht5QZCUMb2Ojqc1RjsCvcjBijV6Rv6c7wLYndXdlw4CRRG-922Ndnbfz113XvFBfhcf7iPFvUssN8JLASFRY4pANO630QUvjabFosE_lKsNLyPiGqir7GdBtbSkHV73kDTNN3ChCeHOHdMtBBd70YR4Jgqs4sKoCffPj-mlB7YFZUGe_IyAs2HJ48lx35ZkarOdpTFa3h1go_L9zXAShKNzx8PSCBPRR5TWnnFFTDLfgrCnNXDNgAOavA1_Z8nJ_b1A-UPZov9v3Zledq-A6fdtFkijzZeFE1lGyfBi4OVWDsAHE0f5IRTNZnpU78Z1e9kUmjpqXoFmOEOv7YCMNgLp0qVCYV18UW7YqOOieRhCPYw4JGXsB_dwCKbqb5ivktIZC8gwT_Ee3D4s",
-    "expiresIn": "1d",
-    "user": {
-        "id": "6085aab3253d62474bc59a01",
-        "name": "awais",
-        "username": "awais",
-        "email": "email@gmail.com",
-        "balance": 0,
-        "img": ""
-    }
-}
-```
-
-***
-### Change Password
-**/auth/change-password**
-
-***
 Description 
 
 This starts and handles a user login session.
@@ -105,9 +84,80 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/signup
 ```
 > Handled from the SpotMe.com URL directly
+
+Method
+
+```
+POST
+```
+Example
+
+```
+ https://spotme.com/auth/login?email=<email>&password=<password>
+```
+Parameters
+* **name** _String_ The User's First and Last Name.
+* **username** _String_ The User's desired username. 
+* **email** _String_ The User's email address. 
+* **password** _String_ The User's desired password.
+* **confirmPassword** _String_ Confirmation of the User's desired password.
+
+
+Returns
+* **message** _String_ Successfully signed up the user!
+* **token** _String_ JSON Passport Authentication Token
+* **expiresIn** _String_ Length of Provided JSON Passport Authentication Token 
+> Update to use Okta Authentication 
+* **user** _Object_ A JSON Payload containing the User's information
+  * **id** _String_ Unique Id for User 
+  * **name** _String_ User's Full Name 
+  * **username** _String_ User's chosen username
+  * **email** _String_ User's chosen email address
+  * **balance** _Integer_ User's total and current balance
+  * **img** _String_ User's profile picture as an encoded string
+```json
+{
+    "message": "Successfully signed up the user!",
+    "token": "<TOKEN>",
+    "expiresIn": "1d",
+    "user": {
+        "id": "<USER_ID>",
+        "name": "<USER_FIRST_NAME>",
+        "username": "<USER_USERNAME>",
+        "email": "<USER_EMAIL>",
+        "balance": <USER_BALANCE>,
+        "img": "<USER_IMAGE>"
+    }
+}
+```
+ 
+Errors
+
+```json
+{
+    "message": "Incorrect username or password! Please try again."
+}
+```
+
+
+
+***
+### Change Password
+**/auth/change-password**
+
+***
+Description 
+
+Endpoint for changing the User's password
+
+URL Structure
+
+```
+https://spotme.com/auth/change-password
+```
 
 Method
 
@@ -158,7 +208,7 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/update-profile-pic
 ```
 > Handled from the SpotMe.com URL directly
 
@@ -211,7 +261,7 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/profile-pic
 ```
 > Handled from the SpotMe.com URL directly
 
@@ -264,7 +314,7 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/search-query
 ```
 > Handled from the SpotMe.com URL directly
 
@@ -317,7 +367,7 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/is-friend
 ```
 > Handled from the SpotMe.com URL directly
 
@@ -370,14 +420,14 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/all-friends
 ```
 > Handled from the SpotMe.com URL directly
 
 Method
 
 ```
-POST
+GET
 ```
 Example
 
@@ -423,7 +473,7 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/add-friend
 ```
 > Handled from the SpotMe.com URL directly
 
@@ -476,7 +526,7 @@ Creates a token for the active user and the token remains active for 1 day(s).
 URL Structure
 
 ```
-https://spotme.com/auth/login
+https://spotme.com/auth/handle-friend-request
 ```
 > Handled from the SpotMe.com URL directly
 
