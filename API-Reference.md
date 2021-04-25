@@ -41,6 +41,9 @@ Example
 ```
  https://spotme.com/auth/login?email=<email>&password=<password>
 ```
+Parameters 
+* **email** _String_ The User's email address. 
+* **password** _String_ The User's password.
 
 Returns
 ```json
