@@ -68,7 +68,7 @@ Errors
 ```
 ***
 
-### signup
+### Signup
 **/auth/signup**
 
 ***
@@ -88,12 +88,12 @@ Errors
     }
 }
 ```
+
 ***
 ### Change Password
 **/auth/change-password**
 
 ***
-
 Description 
 
 This starts and handles a user login session.
@@ -143,7 +143,6 @@ Errors
 ```
 ***
 
-***
 ### Update Profile Pic
 **/auth/update-profile-pic/**
 ***
@@ -197,7 +196,6 @@ Errors
 ```
 ***
 
-***
 ### Profile Pic
 **/auth/profile-pic/**
 ***
@@ -249,7 +247,6 @@ Errors
     "message": "Incorrect username or password! Please try again."
 }
 ```
-***
 
 ***
 ### Search Query
@@ -303,7 +300,6 @@ Errors
     "message": "Incorrect username or password! Please try again."
 }
 ```
-***
 
 ***
 ### Is Friend
@@ -357,7 +353,6 @@ Errors
     "message": "Incorrect username or password! Please try again."
 }
 ```
-***
 
 ***
 ### All Friends
@@ -411,7 +406,6 @@ Errors
     "message": "Incorrect username or password! Please try again."
 }
 ```
-***
 
 ***
 ### Add Friend
@@ -467,7 +461,6 @@ Errors
 ```
 ***
 
-***
 ### Handle Friend Request
 **/auth/handle-friend-request/**
 ***
