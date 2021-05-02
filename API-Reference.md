@@ -1,6 +1,6 @@
 API Reference 
 
-## Authentication API 
+## Authentication 
 
 * [/auth/login](#login)
 * [/auth/signup](#signup)
@@ -13,8 +13,125 @@ API Reference
 * [/auth/add-friend](#add-friend)
 * [/auth/handle-friend-request](#handle-friend-request)
 
+## Transaction
 
-### login
+* [/transaction/send](#send)
+* [/transaction/add-balance](#add-balance)
+* [/transaction/user-transactions](#user-transactions)
+* [/transaction/all-transactions](#all-transactions)
+
+### Send
+**/transaction/send/**
+
+***
+
+Description 
+
+Creates a transaction between user and recipient along with updating their SpotMe balance 
+
+URL Structure
+
+```
+https://spotme.com/transaction/send
+```
+> Handled from the SpotMe.com URL directly
+
+Method
+
+```
+POST
+```
+Example
+
+```
+ https://spotme.com/transaction/login?user=<user>&recipientID=<id>&message=<message>&amount=<amount>
+```
+Parameters 
+* **user** _String_ The User's email address. 
+* **recipientID** _String_ The User's password.
+* **message** _String_ message that describes the transaction
+> Example: $20 for dinner
+* **amount** _Integer_ amount of the transaction between the two users
+
+Returns
+```json
+{
+    "message": "Successfully created transaction",
+    "user": {
+        "id": "6085aab3253d62474bc59a01",
+        "name": "awais",
+        "username": "awais",
+        "email": "email@gmail.com",
+        "balance": 0,
+        "img": ""
+    }
+}
+```
+ 
+Errors
+
+```json
+{
+    "message": "Insufficient balance to complete request"
+}
+```
+***
+
+
+### Add Balance 
+**/transaction/add-balance/**
+***
+
+Description 
+
+Increases the user's SpotMe balance by the specified amount
+
+URL Structure
+
+```
+https://spotme.com/transaction/add-balance
+```
+> Handled from the SpotMe.com URL directly
+
+Method
+
+```
+POST
+```
+Example
+
+```
+ https://spotme.com/transaction/login?user=<user>&recipientID=<id>&message=<message>&amount=<amount>
+```
+Parameters 
+* **user** _String_ user object. 
+* **amount** _String_ the amount of money to be added.
+
+Returns
+```json
+{
+    "message": "Successfully updated your balance",
+    "user": {
+        "id": "6085aab3253d62474bc59a01",
+        "name": "awais",
+        "username": "awais",
+        "email": "email@gmail.com",
+        "balance": <BALANCE_AMOUNT>,
+        "img": ""
+    }
+}
+```
+ 
+Errors
+
+```json
+{
+    "message": "Cast to number failed for value \"undefined\" at path \"balance\""
+}
+```
+***
+
+### Login
 **/auth/login/**
 
 ***
