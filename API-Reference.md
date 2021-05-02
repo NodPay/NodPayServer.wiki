@@ -20,6 +20,8 @@ API Reference
 * [/transaction/user-transactions](#user-transactions)
 * [/transaction/all-transactions](#all-transactions)
 
+***
+
 ### Send
 **/transaction/send/**
 
@@ -44,11 +46,10 @@ POST
 Example
 
 ```
- https://spotme.com/transaction/login?user=<user>&recipientID=<id>&message=<message>&amount=<amount>
+ https://spotme.com/transaction/send?user=<user>&recipientID=<id>&message=<message>&amount=<amount>
 ```
 Parameters 
-* **user** _String_ The User's email address. 
-* **recipientID** _String_ The User's password.
+* **recipientID** _String_ Recipient's User Id
 * **message** _String_ message that describes the transaction
 > Example: $20 for dinner
 * **amount** _Integer_ amount of the transaction between the two users
@@ -101,10 +102,9 @@ POST
 Example
 
 ```
- https://spotme.com/transaction/login?user=<user>&recipientID=<id>&message=<message>&amount=<amount>
+ https://spotme.com/transaction/add-balance?amount=<amount>
 ```
 Parameters 
-* **user** _String_ user object. 
 * **amount** _String_ the amount of money to be added.
 
 Returns
@@ -128,6 +128,90 @@ Errors
 {
     "message": "Cast to number failed for value \"undefined\" at path \"balance\""
 }
+```
+***
+
+### User Transactions
+**/transactions/user-transactions**
+***
+
+Description 
+
+Get all transactions for SpotMe user
+
+URL Structure
+
+```
+https://spotme.com/transaction/user-transactions
+```
+> Handled from the SpotMe.com URL directly
+
+Method
+
+```
+GET
+```
+Example
+
+```
+ https://spotme.com/transaction/user-transactions/
+```
+Parameters 
+* None
+
+Returns
+```json
+{
+    "message": "Succesfully retrieved user transactions",
+    "transactions": []
+}
+```
+ 
+Errors
+
+```json
+```
+***
+
+### All Transactions
+**/transactions/all-transactions**
+***
+
+Description 
+
+Get all transactions for all users
+
+URL Structure
+
+```
+https://spotme.com/transaction/all-transactions
+```
+> Handled from the SpotMe.com URL directly
+
+Method
+
+```
+GET
+```
+Example
+
+```
+ https://spotme.com/transaction/all-transactions/
+```
+Parameters 
+* None
+
+Returns
+```json
+{
+    "message": "Successfully retrieved all transactions",
+    "transactions": []
+}
+```
+ 
+Errors
+
+```json
 ```
 ***
 
